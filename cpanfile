@@ -1,5 +1,5 @@
 requires 'perl', '5.020';
-requires 'Crypt::JWT';
+requires 'Crypt::JWT', '0.030';   # string verify_iss/verify_aud (0.029), PS* with a JWKS key
 requires 'Future';
 requires 'Future::AsyncAwait';
 requires 'IO::Async';
