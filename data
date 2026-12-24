@@ -1,0 +1,19 @@
+---
+class: standard
+completed: 2026-12-24T15:40:32Z
+created: 2026-12-24T15:29:47Z
+id: 6
+priority: high
+started: 2026-12-24T15:31:28Z
+status: done
+title: 'cpanfile: require Crypt::JWT 0.030'
+updated: 2026-12-24T15:40:32Z
+---
+
+verify_iss and verify_aud are passed as strings. Crypt::JWT before 0.029 takes only a Regexp or a code reference there and dies with "verify_iss must be Regexp or CODE", so every token is refused. Measured with the suites: with 0.024 the token tests fail in all six Zitadel, Authentik and Keycloak dists; with 0.029 the PS256 tests of the Zitadel pair still fail; 0.030 to 0.037 pass everywhere.
+
+Raise the floor to 0.030 on main, before the waiting release. Correct every place that names another version (cpanfile comment, Changes, POD, README, tests, skills).
+
+Done when: the suite passes with exactly Crypt::JWT 0.030 and with the current version.
+
+Auf main, uncommittet: Boden 0.030. prove -lr t PASS mit 0.038 und mit 0.030.
