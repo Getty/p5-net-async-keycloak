@@ -1,6 +1,7 @@
 Revision history for Net-Async-Keycloak
 
 {{$NEXT}}
+    - Requires JSON::MaybeXS 1.004000
     - Requires Crypt::JWT 0.030: releases before 0.029 reject every token,
       because they take no string for the iss check, and 0.029 rejects every
       PS256, PS384 and PS512 token

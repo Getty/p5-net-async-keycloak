@@ -4,7 +4,7 @@ requires 'Future';
 requires 'Future::AsyncAwait';
 requires 'IO::Async';
 requires 'IO::Async::SSL';
-requires 'JSON::MaybeXS';
+requires 'JSON::MaybeXS', '1.004000';
 requires 'Moo';
 requires 'Net::Async::HTTP';
 requires 'Type::Tiny';
